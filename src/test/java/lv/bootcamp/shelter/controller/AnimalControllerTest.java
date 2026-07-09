@@ -1,6 +1,7 @@
 package lv.bootcamp.shelter.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lv.bootcamp.shelter.config.SecurityConfig;
 import lv.bootcamp.shelter.dto.AnimalCreateRequest;
 import lv.bootcamp.shelter.dto.AnimalResponse;
 import lv.bootcamp.shelter.model.AnimalStatus;
@@ -11,6 +12,8 @@ import org.json.JSONArray;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -31,6 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * and chain .andExpect() calls to verify status, JSON content, and error responses.
  */
 @WebMvcTest(AnimalController.class)
+@Import({SecurityConfig.class, GlobalExceptionHandler.class})
 class AnimalControllerTest {
 
     @Autowired
