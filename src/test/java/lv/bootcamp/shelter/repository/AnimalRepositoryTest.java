@@ -1,5 +1,6 @@
 package lv.bootcamp.shelter.repository;
 
+import lv.bootcamp.shelter.dto.AnimalResponse;
 import lv.bootcamp.shelter.model.Animal;
 import lv.bootcamp.shelter.model.AnimalStatus;
 import lv.bootcamp.shelter.model.AnimalType;
@@ -11,6 +12,8 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * Task: Repository tests with @DataJpaTest.
@@ -29,34 +32,56 @@ class AnimalRepositoryTest {
 
     @Test
     void save_shouldPersistAnimalAndGenerateId() {
-        // TODO:
-        // 1. Create an Animal with id=null
-        // 2. Call animalRepository.save()
-        // 3. Assert the returned animal has a non-null id and the correct name
+        Animal animal = new Animal(null, "Bob", AnimalType.DOG, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+        Animal savedAnimal = animalRepository.save(animal);
+        assertNotNull(savedAnimal.getId());
     }
 
     @Test
     void findByStatus_shouldReturnOnlyMatchingAnimals() {
-        // TODO:
-        // 1. Persist two AVAILABLE animals and one ADOPTED animal via entityManager
-        //    Call entityManager.flush() after persisting
-        // 2. Call animalRepository.findByStatus(AVAILABLE)
-        // 3. Assert only the two available animals are returned
+        Animal animal1 = new Animal(null, "Bob", AnimalType.DOG, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+        Animal animal2 = new Animal(null, "Bobita", AnimalType.DOG, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+        Animal animal3 = new Animal(null, "Bobita2", AnimalType.DOG, "None", 12, "Funny", AnimalStatus.ADOPTED);
+
+        entityManager.persist(animal1);
+        entityManager.persist(animal2);
+        entityManager.persist(animal3);
+
+        entityManager.flush();
+
+        List<Animal> availableAnimals = animalRepository.findByStatus(AnimalStatus.AVAILABLE);
+        assertEquals(2, availableAnimals.size());
     }
 
     @Test
     void findByType_shouldReturnAnimalsOfGivenType() {
-        // TODO:
-        // 1. Persist one DOG and one CAT, flush
-        // 2. Call animalRepository.findByType(DOG)
-        // 3. Assert only the dog is returned
+        Animal animal1 = new Animal(null,"Bob", AnimalType.DOG, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+        Animal animal2 = new Animal(null,"Bobita", AnimalType.CAT, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+
+        entityManager.persist(animal1);
+        entityManager.persist(animal2);
+
+        entityManager.flush();
+
+        List<Animal> foundAnimals = animalRepository.findByType(AnimalType.DOG);
+
+        assertEquals(1, foundAnimals.size());
     }
 
     @Test
     void findByNameContainingIgnoreCase_shouldMatchPartialName() {
-        // TODO:
-        // 1. Persist animals named "Rex", "Rexy Jr", and "Mia", flush
-        // 2. Call animalRepository.findByNameContainingIgnoreCase("rex")
-        // 3. Assert two results are returned (case-insensitive partial match)
+        Animal animal1 = new Animal(null,"Rex", AnimalType.DOG, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+        Animal animal2 = new Animal(null,"Rexy Jr", AnimalType.CAT, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+        Animal animal3 = new Animal(null,"Mia", AnimalType.CAT, "None", 12, "Funny", AnimalStatus.AVAILABLE);
+
+        entityManager.persist(animal1);
+        entityManager.persist(animal2);
+        entityManager.persist(animal3);
+
+        entityManager.flush();
+
+        List<Animal> foundAnimals = animalRepository.findByNameContainingIgnoreCase("rex");
+
+        assertEquals(2, foundAnimals.size());
     }
 }
