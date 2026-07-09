@@ -35,15 +35,14 @@ class AnimalPageControllerTest {
 
     @Test
     void listAnimals_shouldRenderAnimalsView() throws Exception {
-        // TODO:
-        // 1. Stub animalService.findAll() to return an empty list
-        // 2. GET /animals
-        // 3. Assert status 200 and view name "animals"
+        when(animalService.findAll()).thenReturn(List.of());
+        mockMvc.perform(get("/animals")).andExpect(status().isOk()).andExpect(view().name("animals"));
     }
 
     @Test
     void listAnimals_shouldAddAnimalsToModel() throws Exception {
         // TODO:
+        when()
         // 1. Stub animalService.findAll() to return a list with one animal (name="Rex")
         // 2. GET /animals
         // 3. Assert the model has an attribute named "animals" containing that list
